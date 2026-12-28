@@ -30,12 +30,12 @@ class Pancake {
             // loop through the array[0..(arr.length - n)] looking for the max value (position k)
             for(int x=0; x<arr.length; x++){
 
-                // find max value pos
+                // find max value index
                 int k = findMax(arr, arr.length-endCount);
                 System.out.println("This is the maxIndex: " + k);
                 pancakeFlips.add(k);
 
-                // set spatula to k and flip big pancake to top
+                // set spatula to pos and flip big pancake to top
                 arr = reverse(arr, k+1);
 
                 // flip big pancake to bottom
@@ -51,21 +51,22 @@ class Pancake {
 
     } // end pancakeSort
 
-    public int[] reverse(int[] arr, int k){
+    public int[] reverse(int[] arr, int endPos){
+
+        System.out.println("Pre flip: " + Arrays.toString(arr));
 
         // flip the stack from k to arr.length - in place swap of ends
-        int i=0;
-
-        while(i<k/2){
+        for(int i=0; i<(endPos/2); i++){
 
             int temp = arr[i]; // grab the first value
 
-            arr[i] = arr[k - 1 - i]; // put the last value into the first pos
+            arr[i] = arr[endPos - 1 - i]; // put the last value into the first pos
 
-            arr[k - 1 - i] = temp; // put the temp in the last pos
+            arr[endPos - 1 - i] = temp; // put the temp in the last pos
 
-            i += 1;
         }
+
+        System.out.println("Post flip: " + Arrays.toString(arr));
 
         return arr;
     }
